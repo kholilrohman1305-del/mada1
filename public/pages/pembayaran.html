@@ -1,0 +1,143 @@
+<div class="space-y-6">
+    <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+        <h2 class="text-2xl font-bold text-gray-800">Riwayat Pembayaran</h2>
+        <button onclick="openPaymentModal()" class="bg-primary-600 hover:bg-primary-700 text-white px-5 py-2.5 rounded-lg flex items-center gap-2 shadow-sm transition">
+            <i class="fas fa-plus-circle"></i>
+            <span>Transaksi Baru</span>
+        </button>
+    </div>
+
+    <div class="bg-white p-4 rounded-xl shadow-sm border border-gray-100 flex flex-col md:flex-row gap-4 items-end">
+        <div class="w-full md:w-1/3">
+            <label class="text-xs font-semibold text-gray-500 uppercase">Cari Siswa</label>
+            <div class="relative mt-1">
+                <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                <input type="text" id="filter-pay-search" placeholder="Nama siswa..." class="pl-10 w-full p-2 border rounded-lg focus:ring-primary-500 focus:border-primary-500" onkeyup="renderPaymentHistory()">
+            </div>
+        </div>
+        <div class="w-full md:w-auto">
+            <label class="text-xs font-semibold text-gray-500 uppercase">Dari Tanggal</label>
+            <input type="date" id="filter-date-start" class="mt-1 w-full p-2 border rounded-lg" onchange="renderPaymentHistory()">
+        </div>
+        <div class="w-full md:w-auto">
+            <label class="text-xs font-semibold text-gray-500 uppercase">Sampai Tanggal</label>
+            <input type="date" id="filter-date-end" class="mt-1 w-full p-2 border rounded-lg" onchange="renderPaymentHistory()">
+        </div>
+        <button onclick="resetPaymentFilter()" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg border border-gray-200">
+            <i class="fas fa-undo"></i> Reset
+        </button>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-gray-50 text-gray-600 uppercase text-xs font-semibold">
+                    <tr>
+                        <th class="px-6 py-4">ID Transaksi</th>
+                        <th class="px-6 py-4">Tanggal</th>
+                        <th class="px-6 py-4">Siswa</th>
+                        <th class="px-6 py-4">Tagihan</th>
+                        <th class="px-6 py-4 text-right">Jumlah Bayar</th>
+                        <th class="px-6 py-4 text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="table-history" class="divide-y divide-gray-100">
+                    </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="modal-payment" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-gray-900 bg-opacity-50 transition-opacity backdrop-blur-sm" onclick="closePaymentModal()"></div>
+    
+    <div class="flex min-h-full items-center justify-center p-4">
+        <div class="relative transform overflow-hidden rounded-2xl bg-white text-left shadow-xl transition-all w-full max-w-4xl">
+            
+            <div class="bg-white px-6 py-4 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-lg font-bold text-gray-900" id="modal-pay-title">Input Pembayaran</h3>
+                <button onclick="closePaymentModal()" class="text-gray-400 hover:text-gray-600">
+                    <i class="fas fa-times text-xl"></i>
+                </button>
+            </div>
+
+            <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-8">
+                
+                <form id="form-pembayaran" class="space-y-4">
+                    <input type="hidden" id="pay-id">
+                    
+                    <div class="relative">
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Cari Siswa</label>
+                        <input type="text" id="pay-search-input" class="w-full p-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-500" placeholder="Ketik nama siswa..." autocomplete="off">
+                        <div id="pay-student-list" class="absolute z-10 w-full bg-white border border-gray-200 rounded-lg shadow-lg mt-1 max-h-48 overflow-y-auto hidden"></div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-xs text-gray-500">Kelas</label>
+                            <input type="text" id="pay-kelas" class="w-full p-2 bg-gray-100 border-none rounded text-sm font-semibold text-gray-700" readonly tabindex="-1">
+                        </div>
+                        <div>
+                            <label class="text-xs text-gray-500">Nama Siswa</label>
+                            <input type="text" id="pay-nama" class="w-full p-2 bg-gray-100 border-none rounded text-sm font-semibold text-gray-700" readonly tabindex="-1">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Bayar Untuk Tagihan</label>
+                        <select id="pay-tagihan" class="w-full p-2.5 border border-gray-300 rounded-lg bg-white">
+                            <option value="">-- Deposit / Bebas --</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Jumlah Bayar (Rp)</label>
+                        <div class="relative">
+                            <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 font-bold">Rp</span>
+                            <input type="number" id="pay-jumlah" class="w-full pl-10 p-2.5 border border-gray-300 rounded-lg font-bold text-lg text-emerald-700" required placeholder="0">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="text-sm font-medium">Tanggal</label>
+                            <input type="date" id="pay-tanggal" class="w-full p-2 border rounded-lg" required>
+                        </div>
+                        <div>
+                            <label class="text-sm font-medium">Penerima</label>
+                            <input type="text" id="pay-penerima" class="w-full p-2 border rounded-lg" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3 bg-emerald-600 text-white rounded-lg font-bold hover:bg-emerald-700 shadow-lg shadow-emerald-200 transition">
+                        <i class="fas fa-save mr-2"></i> Simpan Transaksi
+                    </button>
+                </form>
+
+                <div class="bg-gray-50 rounded-xl p-5 border border-gray-100 flex flex-col h-full">
+                    <h4 class="font-bold text-gray-700 border-b pb-2 mb-3 flex items-center gap-2">
+                        <i class="fas fa-file-invoice-dollar text-primary-600"></i> Rincian Kewajiban
+                    </h4>
+                    
+                    <div id="info-empty-state" class="flex-1 flex flex-col items-center justify-center text-gray-400 py-10">
+                        <i class="fas fa-user-clock text-4xl mb-2"></i>
+                        <p class="text-sm">Pilih siswa di formulir samping untuk melihat data tunggakan.</p>
+                    </div>
+
+                    <div id="info-content-state" class="hidden flex-col h-full">
+                        <div class="bg-white p-4 rounded-lg shadow-sm border-l-4 border-red-500 mb-4">
+                            <p class="text-xs text-gray-500 uppercase font-semibold">Total Tunggakan</p>
+                            <p class="text-2xl font-bold text-red-600" id="info-total-arrears">Rp 0</p>
+                        </div>
+
+                        <div class="flex-1 overflow-y-auto pr-1">
+                            <p class="text-xs font-semibold text-gray-500 mb-2">Daftar Tagihan Belum Lunas:</p>
+                            <ul class="space-y-2" id="info-bill-list">
+                                </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

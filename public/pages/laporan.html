@@ -1,0 +1,24 @@
+<h2 class="text-2xl font-bold mb-6">Laporan Keuangan</h2>
+<div class="bg-white p-10 rounded-2xl shadow-sm border border-gray-100 max-w-lg mx-auto text-center">
+    <div class="w-20 h-20 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto mb-6">
+        <i class="fas fa-file-excel text-3xl"></i>
+    </div>
+    
+    <h3 class="font-bold text-xl mb-2">Export Laporan ke Excel</h3>
+    <p class="text-gray-500 text-sm mb-6">Download rekap pemasukan dalam format .xlsx</p>
+    
+    <div class="space-y-4 text-left">
+        <div>
+            <label class="text-sm font-medium">Dari Tanggal</label>
+            <input type="date" id="report-start" class="w-full p-2 border rounded-lg">
+        </div>
+        <div>
+            <label class="text-sm font-medium">Sampai Tanggal</label>
+            <input type="date" id="report-end" class="w-full p-2 border rounded-lg">
+        </div>
+        
+        <button onclick="downloadExcel()" class="w-full py-3 bg-emerald-600 text-white rounded-lg font-bold hover:bg-emerald-700 shadow-lg shadow-emerald-200 transition-all">
+            <i class="fas fa-download mr-2"></i> Download File
+        </button>
+    </div>
+</div>

@@ -1,0 +1,177 @@
+<div class="space-y-6">
+    <div class="flex flex-col sm:flex-row justify-between items-center gap-4">
+        <div>
+            <h2 class="text-2xl font-bold text-gray-800">Manajemen Beasiswa</h2>
+            <p class="text-sm text-gray-500">Kelola program beasiswa, bantuan, dan pengurangan biaya otomatis.</p>
+        </div>
+        <button onclick="openMasterModal()" class="bg-pink-600 hover:bg-pink-700 text-white px-5 py-2.5 rounded-lg flex items-center gap-2 shadow-lg shadow-pink-200 transition">
+            <i class="fas fa-plus-circle"></i>
+            <span>Buat Program Beasiswa</span>
+        </button>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex items-center justify-between">
+            <div>
+                <p class="text-xs text-gray-500 font-bold uppercase">Total Program</p>
+                <h3 class="text-2xl font-bold text-gray-800" id="bea-total-program">0</h3>
+            </div>
+            <div class="w-12 h-12 rounded-full bg-pink-50 text-pink-600 flex items-center justify-center text-xl">
+                <i class="fas fa-certificate"></i>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex items-center justify-between">
+            <div>
+                <p class="text-xs text-gray-500 font-bold uppercase">Total Penerima</p>
+                <h3 class="text-2xl font-bold text-blue-600" id="bea-total-siswa">0</h3>
+            </div>
+            <div class="w-12 h-12 rounded-full bg-blue-50 text-blue-600 flex items-center justify-center text-xl">
+                <i class="fas fa-users"></i>
+            </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-xl border border-gray-100 shadow-sm flex items-center justify-between">
+            <div>
+                <p class="text-xs text-gray-500 font-bold uppercase">Total Anggaran Tersalurkan</p>
+                <h3 class="text-2xl font-bold text-emerald-600" id="bea-total-anggaran">Rp 0</h3>
+            </div>
+            <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+                <i class="fas fa-wallet"></i>
+            </div>
+        </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden">
+        <div class="p-5 border-b border-gray-100 bg-gray-50/50">
+            <h3 class="font-bold text-gray-800">Daftar Program Beasiswa</h3>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm text-left">
+                <thead class="bg-gray-50 text-gray-600 uppercase text-xs font-bold">
+                    <tr>
+                        <th class="px-6 py-4">Nama Program Beasiswa</th>
+                        <th class="px-6 py-4 text-right">Nominal / Nilai</th>
+                        <th class="px-6 py-4 text-center">Jml Penerima</th>
+                        <th class="px-6 py-4 text-right">Total Anggaran</th>
+                        <th class="px-6 py-4 text-center">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody id="table-master-beasiswa" class="divide-y divide-gray-100 bg-white">
+                    <tr><td colspan="5" class="text-center p-8 text-gray-400">Memuat data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<div id="modal-master" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" onclick="closeMasterModal()"></div>
+    <div class="flex min-h-full items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative transform transition-all">
+            
+            <h3 class="text-lg font-bold mb-4 text-gray-800">Buat Program Beasiswa Baru</h3>
+            
+            <form id="form-master" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Nama Beasiswa</label>
+                    <input type="text" id="master-nama" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none" placeholder="Cth: Beasiswa Prestasi / Yatim" required>
+                </div>
+                
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Nominal (Rp) atau Persentase (%)</label>
+                    <input type="number" id="master-nominal" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-pink-500 outline-none" placeholder="Cth: 500000 atau 50" required>
+                    <p class="text-xs text-gray-500 mt-1">
+                        <i class="fas fa-info-circle"></i> Untuk beasiswa persen (misal: Potongan Yatim 50%), masukkan angka <b>1-100</b>. Pastikan setting di database kolom 'jenis_nilai' diset ke 'persen'.
+                    </p>
+                </div>
+
+                <div class="flex justify-end gap-2 mt-6 pt-4 border-t">
+                    <button type="button" onclick="closeMasterModal()" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg text-sm font-medium">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-pink-600 text-white rounded-lg hover:bg-pink-700 font-bold text-sm shadow-md">Simpan Program</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<div id="modal-add-recipient" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" onclick="document.getElementById('modal-add-recipient').classList.add('hidden')"></div>
+    <div class="flex min-h-full items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-md p-6 relative">
+            
+            <h3 class="text-lg font-bold mb-1 text-gray-800" id="recipient-title">Tambah Penerima</h3>
+            <p class="text-xs text-gray-500 mb-4">Program: <span id="recipient-subtitle" class="font-bold text-pink-600">...</span></p>
+            
+            <form id="form-recipient" class="space-y-4">
+                <input type="hidden" id="recipient-type-id">
+                
+                <div class="relative">
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Cari Siswa</label>
+                    <input type="text" id="recipient-search" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Ketik Nama / NIS..." autocomplete="off">
+                    <div id="recipient-search-list" class="absolute w-full bg-white border border-gray-200 rounded-lg shadow-xl mt-1 max-h-48 overflow-y-auto hidden z-20"></div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="text-xs text-gray-500">Nama Siswa</label>
+                        <input type="text" id="recipient-nama" class="w-full p-2 bg-gray-100 border border-transparent rounded text-sm font-bold text-gray-700" readonly placeholder="-">
+                    </div>
+                    <div>
+                        <label class="text-xs text-gray-500">Kelas</label>
+                        <input type="text" id="recipient-kelas" class="w-full p-2 bg-gray-100 border border-transparent rounded text-sm font-bold text-gray-700" readonly placeholder="-">
+                    </div>
+                </div>
+                <input type="hidden" id="recipient-nis">
+
+                <div>
+                    <label class="block text-sm font-medium mb-1 text-gray-700">Tanggal Terima</label>
+                    <input type="date" id="recipient-date" class="w-full p-2 border border-gray-300 rounded-lg outline-none">
+                </div>
+
+                <div class="flex justify-end gap-2 mt-6 pt-4 border-t">
+                    <button type="button" onclick="document.getElementById('modal-add-recipient').classList.add('hidden')" class="px-4 py-2 text-gray-600 hover:bg-gray-100 rounded-lg text-sm font-medium">Batal</button>
+                    <button type="submit" class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-bold text-sm shadow-md">Tambahkan & Potong Tagihan</button>
+                </div>
+            </form>
+
+        </div>
+    </div>
+</div>
+
+<div id="modal-detail-list" class="fixed inset-0 z-50 hidden" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div class="absolute inset-0 bg-gray-900/60 backdrop-blur-sm transition-opacity" onclick="document.getElementById('modal-detail-list').classList.add('hidden')"></div>
+    <div class="flex min-h-full items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl w-full max-w-2xl p-0 relative overflow-hidden flex flex-col max-h-[85vh]">
+            
+            <div class="p-4 border-b flex justify-between items-center bg-gray-50">
+                <div>
+                    <h3 class="font-bold text-gray-800" id="detail-list-title">Daftar Penerima</h3>
+                    <p class="text-xs text-gray-500">Menampilkan seluruh siswa yang menerima beasiswa ini.</p>
+                </div>
+                <button onclick="document.getElementById('modal-detail-list').classList.add('hidden')" class="text-gray-400 hover:text-gray-600"><i class="fas fa-times text-xl"></i></button>
+            </div>
+            
+            <div class="overflow-y-auto p-0 flex-1 custom-scrollbar">
+                <table class="w-full text-sm text-left">
+                    <thead class="bg-white sticky top-0 border-b shadow-sm z-10">
+                        <tr class="text-gray-600">
+                            <th class="p-4 bg-gray-50">Nama Siswa</th>
+                            <th class="p-4 bg-gray-50">Kelas</th>
+                            <th class="p-4 bg-gray-50">Tgl Terima</th>
+                            <th class="p-4 bg-gray-50 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody id="table-detail-list" class="divide-y divide-gray-100">
+                        </tbody>
+                </table>
+            </div>
+            
+            <div class="p-4 border-t bg-gray-50 text-right">
+                <button onclick="document.getElementById('modal-detail-list').classList.add('hidden')" class="px-5 py-2 bg-white border border-gray-300 rounded-lg text-sm hover:bg-gray-100 font-medium text-gray-700">Tutup</button>
+            </div>
+
+        </div>
+    </div>
+</div>
